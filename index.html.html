@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Русская кухня</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🍽️</text></svg>">
+
+    <!-- Chatra -->
+    <script>
+        (function(d, w, c) {
+            w.ChatraID = '7yJbEgW5Q5FSx78Qv';
+            var s = d.createElement('script');
+            w[c] = w[c] || function() {
+                (w[c].q = w[c].q || []).push(arguments);
+            };
+            s.async = true;
+            s.src = 'https://chatra.io/chatra.js';
+            if (d.head) d.head.appendChild(s);
+        })(document, window, 'Chatra');
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        .light-theme {
+            background-color: #fdf6f0;
+            color: #333;
+        }
+
+        .dark-theme {
+            background-color: #1a1a1a;
+            color: #eee;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ===== КНОПКА ОНЛАЙН-ЧАТА ===== */
+        .public-chat-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 9998;
+            border: none;
+            color: #fff;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .public-chat-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+        }
+
+        .chat-popup {
+            position: fixed;
+            bottom: 95px;
+            left: 25px;
+            width: 380px;
+            height: 520px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+        }
+
+        .chat-popup.open {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header .online-dot {
+            width: 10px;
+            height: 10px;
+            background: #7cff7c;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 14px;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+
+        .message-bubble.own {
+            background: #dcf8c6;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-bubble.other {
+            background: #fff;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .message-bubble .username {
+            font-weight: bold;
+            font-size: 12px;
+            color: #25D366;
+            margin-bottom: 3px;
+        }
+
+        .message-bubble .time {
+            font-size: 10px;
+            color: #999;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 12px;
+            background: #fff;
+            border-top: 1px solid #e0e0e0;
+            gap: 8px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input-area input:focus {
+            border-color: #25D366;
+        }
+
+        .chat-input-area button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .chat-input-area button:hover {
+            opacity: 0.9;
+        }
+
+        .user-count {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* ===== АДАПТИВ ЧАТА ===== */
+        @media (max-width: 480px) {
+            .chat-popup {
+                width: 95vw;
+                left: 2.5vw;
+                bottom: 85px;
+                height: 60vh;
+            }
+        }
+
+        /* ===== ХЕДЕР И НАВИГАЦИЯ ===== */
+        header {
+            text-align: center;
+            padding: 30px 20px 10px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .dark-theme header h1 {
+            color: #f0c27a;
+        }
+
+        .top-panel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            padding: 12px 22px;
+            border: 2px solid #c0392b;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s;
+            background: rgba(192, 57, 43, 0.05);
+        }
+
+        .dark-theme nav ul li a {
+            border-color: #f0c27a;
+            background: rgba(240, 194, 122, 0.08);
+        }
+
+        nav ul li a:hover {
+            background: #c0392b;
+            color: #fff;
+            border-color: #c0392b;
+        }
+
+        .dark-theme nav ul li a:hover {
+            background: #f0c27a;
+            color: #1a1a1a;
+            border-color: #f0c27a;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: 2px solid #999;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        #theme-toggle {
+            background: #333;
+            color: #fff;
+            border: none;
+        }
+
+        .dark-theme #theme-toggle {
+            background: #f0c27a;
+            color: #1a1a1a;
+        }
+
+        .login-btn {
+            background: #c0392b;
+            color: #fff;
+            border: none;
+        }
+
+        .login-btn:hover {
+            background: #a93226;
+        }
+
+        .user-block {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .page {
+            display: none;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .intro-text {
+            max-width: 650px;
+            margin: 10px auto 30px;
+            font-size: 18px;
+        }
+
+        .intro-text p {
+            margin: 6px 0;
+        }
+
+        .hero-image {
+            border-radius: 24px;
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 10px;
+        }
+
+        .recipe-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: left;
+        }
+
+        .dark-theme .recipe-card {
+            background: #2a2a2a;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 36px rgba(0,0,0,0.15);
+        }
+
+        .dark-theme .recipe-card:hover {
+            box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 0;
+            margin: 0;
+        }
+
+        .recipe-info {
+            padding: 20px 25px;
+        }
+
+        .recipe-info h3 {
+            font-size: 22px;
+            margin-bottom: 6px;
+            color: #c0392b;
+        }
+
+        .dark-theme .recipe-info h3 {
+            color: #f0c27a;
+        }
+
+        .recipe-info .subtitle {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .dark-theme .recipe-info .subtitle {
+            color: #aaa;
+        }
+
+        .recipe-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .recipe-info ul li {
+            padding: 4px 0;
+            font-size: 15px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .recipe-info ul li::before {
+            content: "•";
+            color: #c0392b;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .dark-theme .recipe-info ul li::before {
+            color: #f0c27a;
+        }
+
+        .recipe-info .steps {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .dark-theme .recipe-info .steps {
+            color: #ccc;
+        }
+
+        .recipe-info .emoji-badge {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .reg-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .reg-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            width: 440px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            color: #333;
+        }
+
+        .dark-theme .reg-container {
+            background: #2a2a2a;
+            color: #eee;
+        }
+
+        .reg-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .reg-container label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .reg-container input {
+            width: 100%;
+            padding: 13px 16px;
+            margin-bottom: 16px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .dark-theme .reg-container input {
+            background: #3a3a3a;
+            border-color: #555;
+            color: #fff;
+        }
+
+        .reg-container input:focus {
+            border-color: #c0392b;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.1);
+        }
+
+        .reg-container .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.3s;
+            margin-top: 6px;
+        }
+
+        .reg-container .btn:hover {
+            opacity: 0.9;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .reg-container .switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .reg-container .switch a {
+            color: #c0392b;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .dark-theme .reg-container .switch a {
+            color: #f0c27a;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            padding: 12px;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .form-box {
+            display: none;
+        }
+
+        .form-box.active {
+            display: block;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 28px;
+            }
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+            .reg-container {
+                width: 95%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+
+    
+
+    <!-- ==================== ГЛАВНАЯ ==================== -->
+    <div class="page active" id="page-main">
+        <header>
+            <h1> Русская кухня</h1>
+            <div class="top-panel">
+                <button id="theme-toggle"> Тёмная тема</button>
+                <span id="userArea">
+                    <button class="login-btn" onclick="navigateTo('reg')"> Войти / Зарегистрироваться</button>
+                </span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="navigateTo('main')"> Главная</a></li>
+                    <li><a href="#" onclick="navigateTo('soups')"> Супы</a></li>
+                    <li><a href="#" onclick="navigateTo('baking')"> Выпечка</a></li>
+                    <li><a href="#" onclick="navigateTo('desserts')"> Десерты</a></li>
+                </ul>
+            </nav>
+            <img class="hero-image" src="https://img5tv.cdnvideo.ru/shared/files/202506/1_2282625.png" alt="Русская кухня" width="550">
+        </header>
+        <main>
+            <div class="intro-text">
+                <p>Добро пожаловать на сайт <strong>«Русская кухня»</strong>!</p>
+                <p>Здесь вы найдёте проверенные рецепты:</p>
+                <p> <strong>Супы</strong> — от наваристого борща до лёгкой ухи</p>
+                <p> <strong>Выпечка</strong> — пироги, пирожки, расстегаи</p>
+                <p> <strong>Десерты</strong> — сырники, блины, шарлотка</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== СУПЫ ==================== -->
+    <div class="page" id="page-soups">
+        <header>
+            <h1> Супы</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="navigateTo('main')"> Главная</a></li>
+                    <li><a href="#" onclick="navigateTo('soups')"> Супы</a></li>
+                    <li><a href="#" onclick="navigateTo('baking')"> Выпечка</a></li>
+                    <li><a href="#" onclick="navigateTo('desserts')"> Десерты</a></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="recipes-grid">
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Borscht_served.jpg/640px-Borscht_served.jpg" alt="Борщ">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Борщ</h3>
+                    <p class="subtitle"> 1 час 30 мин •  6 порций</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Свёкла — 2 шт.</li><li>Капуста — 300 г</li><li>Картофель — 3 шт.</li>
+                        <li>Морковь, лук — по 1 шт.</li><li>Томатная паста — 2 ст. л.</li><li>Говядина на кости — 400 г</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> Сварить бульон с мясом 1 час. Свёклу потушить с томатной пастой. Добавить в бульон картофель, капусту, зажарку и свёклу. Варить 20 мин. Подавать со сметаной и зеленью.</p>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Ukha.jpg/640px-Ukha.jpg" alt="Уха">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Уха</h3>
+                    <p class="subtitle"> 40 мин •  4 порции</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Рыба (судак, щука) — 500 г</li><li>Картофель — 3 шт.</li><li>Морковь — 1 шт.</li>
+                        <li>Лук — 1 шт.</li><li>Лавровый лист, перец горошком</li><li>Водка — 1 ст. л. (в конце)</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> В кипяток закинуть картофель и морковь. Через 10 мин — рыбу и специи. Варить 15 мин. Влить рюмку водки, настоять под крышкой. Посыпать укропом.</p>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Gribnoy_soup.jpg/640px-Gribnoy_soup.jpg" alt="Грибной суп">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Грибной суп</h3>
+                    <p class="subtitle"> 35 мин •  4 порции</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Шампиньоны — 400 г</li><li>Картофель — 3 шт.</li><li>Лук, морковь — по 1 шт.</li>
+                        <li>Сливки 20% — 100 мл</li><li>Сливочное масло — 30 г</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> Грибы обжарить на масле до золотистости. Отдельно пассеровать лук с морковью. Картофель отварить, добавить грибы и зажарку. Влить сливки, довести до кипения. Подавать с зеленью.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ВЫПЕЧКА ==================== -->
+    <div class="page" id="page-baking">
+        <header>
+            <h1> Выпечка</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="navigateTo('main')"> Главная</a></li>
+                    <li><a href="#" onclick="navigateTo('soups')"> Супы</a></li>
+                    <li><a href="#" onclick="navigateTo('baking')"> Выпечка</a></li>
+                    <li><a href="#" onclick="navigateTo('desserts')"> Десерты</a></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="recipes-grid">
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Pirozhki.jpg/640px-Pirozhki.jpg" alt="Пирожки">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Пирожки с капустой</h3>
+                    <p class="subtitle"> 2 часа •  12 шт.</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Мука — 500 г</li><li>Дрожжи — 10 г</li><li>Молоко — 250 мл</li>
+                        <li>Капуста — 500 г</li><li>Яйцо — 2 шт.</li><li>Сливочное масло — 50 г</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> Замесить дрожжевое тесто, дать подняться 1 час. Капусту потушить с маслом. Сформовать пирожки, смазать яйцом. Выпекать при 180 °C 25 минут до румяной корочки.</p>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Kurnik.jpg/640px-Kurnik.jpg" alt="Курник">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Курник</h3>
+                    <p class="subtitle"> 1,5 часа •  8 порций</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Слоёное тесто — 500 г</li><li>Куриное филе — 400 г</li><li>Рис — 100 г</li>
+                        <li>Яйцо — 3 шт.</li><li>Лук — 2 шт.</li><li>Сметана — 3 ст. л.</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> Отварить курицу, рис и 2 яйца. Нарезать кубиками, смешать с луком и сметаной. Выложить начинку на тесто, накрыть вторым пластом. Смазать яйцом, выпекать 35 мин при 190 °C.</p>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Rasstegai.jpg/640px-Rasstegai.jpg" alt="Расстегай">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Расстегай с рыбой</h3>
+                    <p class="subtitle"> 1 час 20 мин •  8 шт.</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Дрожжевое тесто — 500 г</li><li>Филе лосося — 300 г</li><li>Рис — 80 г</li>
+                        <li>Лук — 1 шт.</li><li>Сливочное масло — 40 г</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> Отварить рис, смешать с кусочками рыбы и обжаренным луком. Тесто разделить на лепёшки, уложить начинку, защипнуть края, оставив середину открытой. Выпекать 25 мин при 200 °C.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ДЕСЕРТЫ ==================== -->
+    <div class="page" id="page-desserts">
+        <header>
+            <h1> Десерты</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="navigateTo('main')"> Главная</a></li>
+                    <li><a href="#" onclick="navigateTo('soups')"> Супы</a></li>
+                    <li><a href="#" onclick="navigateTo('baking')"> Выпечка</a></li>
+                    <li><a href="#" onclick="navigateTo('desserts')"> Десерты</a></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="recipes-grid">
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Syrniki.jpg/640px-Syrniki.jpg" alt="Сырники">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Сырники</h3>
+                    <p class="subtitle"> 25 мин •  4 порции</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Творог 9% — 500 г</li><li>Яйцо — 1 шт.</li><li>Сахар — 3 ст. л.</li>
+                        <li>Мука — 4 ст. л.</li><li>Ванилин — щепотка</li><li>Масло для жарки</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> Творог размять вилкой, смешать с яйцом, сахаром и мукой. Скатать шарики, обвалять в муке. Жарить на среднем огне до золотистой корочки с двух сторон. Подавать со сметаной или вареньем.</p>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Blini.jpg/640px-Blini.jpg" alt="Блины">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Блины</h3>
+                    <p class="subtitle"> 30 мин •  4 порции</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Молоко — 500 мл</li><li>Мука — 250 г</li><li>Яйцо — 2 шт.</li>
+                        <li>Сахар — 2 ст. л.</li><li>Растительное масло — 2 ст. л.</li><li>Соль — щепотка</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> Взбить яйца с сахаром и солью. Добавить молоко, муку, масло. Тщательно перемешать до однородности. Жарить на раскалённой сковороде по 1 минуте с каждой стороны. Подавать с мёдом, вареньем или икрой.</p>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Charlotte_aux_poires.jpg/640px-Charlotte_aux_poires.jpg" alt="Шарлотка">
+                <div class="recipe-info">
+                    <div class="emoji-badge"></div>
+                    <h3>Шарлотка</h3>
+                    <p class="subtitle"> 50 мин •  6 порций</p>
+                    <p><strong>Ингредиенты:</strong></p>
+                    <ul>
+                        <li>Яблоки — 4 шт.</li><li>Яйцо — 3 шт.</li><li>Сахар — 150 г</li>
+                        <li>Мука — 150 г</li><li>Корица — 1 ч. л.</li>
+                    </ul>
+                    <p class="steps"><strong>Как готовить:</strong> Яйца взбить с сахаром в пышную пену. Аккуратно ввести муку. Яблоки нарезать дольками, уложить в форму. Залить тестом. Выпекать при 180 °C 35 минут. Посыпать сахарной пудрой.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== РЕГИСТРАЦИЯ / ВХОД ==================== -->
+    <div class="page" id="page-reg">
+        <div class="reg-wrapper">
+            <div class="reg-container">
+                <div class="form-box active" id="registerForm">
+                    <h2> Регистрация</h2>
+                    <form id="regForm">
+                        <label for="regName">Имя</label>
+                        <input type="text" id="regName" placeholder="Введите имя" required>
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="Введите email" required>
+                        <label for="regPassword">Пароль</label>
+                        <input type="password" id="regPassword" placeholder="Минимум 6 символов" required minlength="6">
+                        <label for="regConfirm">Подтвердите пароль</label>
+                        <input type="password" id="regConfirm" placeholder="Повторите пароль" required minlength="6">
+                        <button type="submit" class="btn">Зарегистрироваться</button>
+                    </form>
+                    <p class="switch">Уже есть аккаунт? <a id="showLogin">Войти</a></p>
+                    <div class="message" id="regMessage"></div>
+                </div>
+                <div class="form-box" id="loginForm">
+                    <h2> Вход</h2>
+                    <form id="logForm">
+                        <label for="logEmail">Email</label>
+                        <input type="email" id="logEmail" placeholder="Введите email" required>
+                        <label for="logPassword">Пароль</label>
+                        <input type="password" id="logPassword" placeholder="Введите пароль" required>
+                        <button type="submit" class="btn">Войти</button>
+                    </form>
+                    <p class="switch">Нет аккаунта? <a id="showRegister">Зарегистрироваться</a></p>
+                    <div class="message" id="logMessage"></div>
+                </div>
+                <a href="#" class="back-link" onclick="navigateTo('main')">← На главную</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== СКРИПТЫ ==================== -->
+    <script>
+        // ===== ПОЛЬЗОВАТЕЛИ =====
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        function saveUsers() { localStorage.setItem('users', JSON.stringify(users)); }
+        function saveCurrentUser() { localStorage.setItem('currentUser', JSON.stringify(currentUser)); }
+
+        function updateUserArea() {
+            const ua = document.getElementById('userArea');
+            if (currentUser) {
+                ua.innerHTML = `<span class="user-block"> ${currentUser.name} <button class="logout-btn" onclick="logout()">Выйти</button></span>`;
+            } else {
+                ua.innerHTML = `<button class="login-btn" onclick="navigateTo('reg')"> Войти / Зарегистрироваться</button>`;
+            }
+        }
+
+        function logout() { currentUser = null; saveCurrentUser(); updateUserArea(); navigateTo('main'); }
+
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const t = document.getElementById('page-' + page);
+            if (t) t.classList.add('active');
+            window.scrollTo(0, 0);
+            if (page === 'main') updateUserArea();
+        }
+
+        // Тема
+        const tb = document.getElementById('theme-toggle');
+        const bd = document.body;
+        const st = localStorage.getItem('theme');
+        if (st) { bd.className = st; tb.innerHTML = bd.classList.contains('dark-theme') ? ' Светлая тема' : ' Тёмная тема'; }
+        tb.addEventListener('click', () => {
+            if (bd.classList.contains('light-theme') || !bd.classList.contains('dark-theme')) {
+                bd.className = 'dark-theme'; localStorage.setItem('theme', 'dark-theme'); tb.innerHTML = ' Светлая тема';
+            } else {
+                bd.className = 'light-theme'; localStorage.setItem('theme', 'light-theme'); tb.innerHTML = ' Тёмная тема';
+            }
+        });
+
+        // Формы
+        const rfd = document.getElementById('registerForm');
+        const lfd = document.getElementById('loginForm');
+        document.getElementById('showLogin').addEventListener('click', e => { e.preventDefault(); rfd.classList.remove('active'); lfd.classList.add('active'); document.getElementById('logMessage').style.display = 'none'; });
+        document.getElementById('showRegister').addEventListener('click', e => { e.preventDefault(); lfd.classList.remove('active'); rfd.classList.add('active'); document.getElementById('regMessage').style.display = 'none'; });
+
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pw = document.getElementById('regPassword').value;
+            const cf = document.getElementById('regConfirm').value;
+            const msg = document.getElementById('regMessage');
+            if (!name || !email || !pw || !cf) { msg.textContent='Заполните все поля'; msg.className='message error'; msg.style.display='block'; return; }
+            if (pw !== cf) { msg.textContent='Пароли не совпадают'; msg.className='message error'; msg.style.display='block'; return; }
+            if (pw.length < 6) { msg.textContent='Минимум 6 символов'; msg.className='message error'; msg.style.display='block'; return; }
+            if (users.find(u => u.email === email)) { msg.textContent='Email уже занят'; msg.className='message error'; msg.style.display='block'; return; }
+            users.push({ name, email, password: pw }); saveUsers();
+            msg.textContent='Успешно! Войдите.'; msg.className='message success'; msg.style.display='block';
+            document.getElementById('regForm').reset();
+            setTimeout(() => { rfd.classList.remove('active'); lfd.classList.add('active'); msg.style.display='none'; msg.className='message'; }, 1500);
+        });
+
+        document.getElementById('logForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('logEmail').value.trim();
+            const pw = document.getElementById('logPassword').value;
+            const msg = document.getElementById('logMessage');
+            if (!email || !pw) { msg.textContent='Заполните поля'; msg.className='message error'; msg.style.display='block'; return; }
+            const user = users.find(u => u.email === email && u.password === pw);
+            if (user) {
+                currentUser = { name: user.name, email: user.email }; saveCurrentUser();
+                msg.textContent='Добро пожаловать, '+user.name+'!'; msg.className='message success'; msg.style.display='block';
+                document.getElementById('logForm').reset();
+                setTimeout(() => { msg.style.display='none'; msg.className='message'; updateUserArea(); navigateTo('main'); }, 800);
+            } else { msg.textContent='Неверные данные'; msg.className='message error'; msg.style.display='block'; }
+        });
+
+        updateUserArea();
+
+        // ===== ОНЛАЙН-ЧАТ =====
+        const toggleChatBtn = document.getElementById('toggleChat');
+        const chatPopup = document.getElementById('chatPopup');
+        const closeChatBtn = document.getElementById('closeChat');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const userCountEl = document.getElementById('userCount');
+
+        let chatUsername = 'Гость';
+        if (currentUser) chatUsername = currentUser.name;
+
+        // Загружаем сообщения из localStorage
+        let allMessages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+        if (allMessages.length === 0) {
+            allMessages = [{
+                username: '🍽️ Русская кухня',
+                text: 'Добро пожаловать в чат! Здесь вы можете общаться с людьми из разных стран, обсуждать рецепты и делиться впечатлениями!',
+                time: new Date().toISOString()
+            }];
+            saveMessages();
+        }
+
+        function saveMessages() {
+            localStorage.setItem('chatMessages', JSON.stringify(allMessages));
+        }
+
+        function renderMessages() {
+            chatMessages.innerHTML = '';
+            allMessages.forEach(msg => {
+                const div = document.createElement('div');
+                div.className = 'message-bubble ' + (msg.username === chatUsername ? 'own' : 'other');
+                div.innerHTML = `
+                    ${msg.username !== chatUsername ? `<div class="username">${msg.username}</div>` : ''}
+                    ${escapeHtml(msg.text)}
+                    <div class="time">${formatTime(msg.time)}</div>
+                `;
+                chatMessages.appendChild(div);
+            });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function formatTime(iso) {
+            const d = new Date(iso);
+            return d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function addMessage(text) {
+            const msg = {
+                username: chatUsername,
+                text: text,
+                time: new Date().toISOString()
+            };
+            allMessages.push(msg);
+            if (allMessages.length > 200) allMessages.shift();
+            saveMessages();
+            renderMessages();
+            // Обновляем счётчик (имитация)
+            userCountEl.textContent = (Math.floor(Math.random() * 5) + 1) + ' онлайн';
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            if (text.length > 300) { alert('Максимум 300 символов'); return; }
+            addMessage(text);
+            chatInput.value = '';
+        }
+
+        toggleChatBtn.addEventListener('click', () => {
+            chatPopup.classList.toggle('open');
+            if (chatPopup.classList.contains('open')) {
+                if (currentUser) chatUsername = currentUser.name;
+                renderMessages();
+                chatInput.focus();
+                userCountEl.textContent = (Math.floor(Math.random() * 5) + 1) + ' онлайн';
+            }
+        });
+
+        closeChatBtn.addEventListener('click', () => {
+            chatPopup.classList.remove('open');
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', e => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Обновление сообщений каждые 2 секунды (имитация реального времени)
+        setInterval(() => {
+            const saved = JSON.parse(localStorage.getItem('chatMessages')) || [];
+            if (saved.length !== allMessages.length) {
+                allMessages = saved;
+                if (chatPopup.classList.contains('open')) {
+                    renderMessages();
+                }
+            }
+        }, 2000);
+
+        renderMessages();
+    </script>
+</body>
+</html>
